@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flight Safety Dashboard</title>
+
+    <style>
+        body {
+            background: #0a1a2f;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .box {
+            margin: 20px auto;
+            padding: 20px;
+            width: 400px;
+            background: #1d2d44;
+            border-radius: 12px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>✈️ AI Flight Safety System</h1>
+
+<input id="icao" placeholder="Enter ICAO (e.g. 3c65c5)">
+<button onclick="check()">Check Flight</button>
+
+<div class="box" id="output"></div>
+
+<script>
+async function check() {
+    let icao = document.getElementById("icao").value;
+
+    let res = await fetch("/api/flight/" + icao);
+    let data = await res.json();
+
+    document.getElementById("output").innerHTML = `
+        <h3>ICAO: ${data.icao}</h3>
+        <p>Latitude: ${data.latitude}</p>
+        <p>Longitude: ${data.longitude}</p>
+        <p>Altitude: ${data.altitude}</p>
+        <p>Turbulence: ${data.turbulence}</p>
+        <p>Icing: ${data.icing}</p>
+        <h2>Risk: ${data.risk}</h2>
+    `;
+}
+</script>
+
+</body>
+</html>
